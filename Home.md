@@ -6,3 +6,6 @@ This package was created by me for my very own project named [Fludex](https://ht
 
 ## About this wiki
 This wiki serves both as a documentation and for guides for about how to use the API. There maybe some pages that are under construction but don't worry they will there initially.
+
+## About the functions
+Note the functions are usually separated into two. One that gets the response and the other that parses the Json data and returns them in a class form.
