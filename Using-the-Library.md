@@ -69,3 +69,4 @@ Accessing the token after you get the login data is pretty simple, the token can
  var sessionToken = loginData!.token.session; //Gives the session token of the user (This is the most important and confidential piece of information)
  var refreshToken = loginData!.token.refresh; //Gives the refresh token used to refresh the session token (Which is necessary to do ever 15 minutes)
 ```
+Note the use of the null check (!) here which specifies that we don't want the loginData to be null, if it is null a null error occurs.
