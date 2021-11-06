@@ -20,28 +20,17 @@ The user token is required to access user related data and to get manga pages wh
 
 The login() function is a Future and must be awaited, it returns a Login? class which can be null, if it is null it means there is an error logging in, otherwise it will return the data in the form of a [Login]() class which contains the JWT.
 
-The most simplest way to get use the login function would be the the following:
+The most simplest way to use the login function would be the the following:
 ```dart
 var loginData = await login(USERNAME, PASSWORD);
 ```
-where both USERNAME and PASSWORD are mandatory String values.
-
-However, there are chances of an error here if the connection fails or the credentials are incorrect. Therefore it is recommended to enclose the function (and all other that are to be used) in a try catch clause.
-
-```dart
-try{
-  var loginData = await login(USERNAME, PASSWORD);
-  //TODO: Add required logic here
-} catch(e){
-  //TODO: Handle error
-}
-```
+where both USERNAME and PASSWORD are mandatory String values. 
 
 ## A glimpse at the login() function
 
 If we look at the login() function's code, the function (and all the other ones too) are separated into two different functions, loginResponse() and login() it is done for users who only need the http response of the login function request rather than the parsed JSON returned by the login function.
 
-the loginResponse is written as follows:
+the loginResponse() function is written as follows:
 ```dart
 Future<http.Response> loginResponse(String username, String password) async {
   var unencodedPath = '/auth/login';
@@ -56,3 +45,27 @@ Future<http.Response> loginResponse(String username, String password) async {
 }
 ``` 
 Note how the function returns a http response rather than the parsed Login class.
+
+Now, the login() function uses the loginResponse() function and returns a Login? class instance by the following code:
+```dart
+Future<Login?> login(String username, String password) async {
+  var response = await loginResponse(username, password);
+  var headers = response.headers;
+  if (headers['x-ratelimit-remaining'] == '0') {
+    print('Rate Limit Exceeded.');
+  } else {
+    return Login.fromJson(jsonDecode(response.body));
+  }
+}
+```
+
+# Accessing the token from the login data
+
+Accessing the token after you get the login data is pretty simple, the token can be extracted from the loginData variable we stored the data in above with the following:
+
+```dart
+ var result = loginData!.result; //Gives the result of the request (Whether we successfully got the data or there was an error)
+                                 //it can have two values, 'Ok' or 'Error'
+ var sessionToken = loginData!.token.session; //Gives the session token of the user (This is the most important and confidential piece of information)
+ var refreshToken = loginData!.token.refresh; //Gives the refresh token used to refresh the session token (Which is necessary to do ever 15 minutes)
+```
