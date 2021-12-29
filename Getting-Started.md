@@ -2,7 +2,7 @@ The package certainly contains a lot of functions and therefore they need to be 
 
 # About the functions
 
-All the functions in the [mangadex_librart.dart](https://github.com/Riktam-Santra/mangadex_library/blob/main/mangadex_library/lib/mangadex_library.dart) file are http requests that are separated into two functions, one gets the response and the other function (which is the one usually called) parses the response by the first function and returns a class with the parsed Json data.
+All the functions in the [mangadex_library.dart](https://github.com/Riktam-Santra/mangadex_library/blob/main/mangadex_library/lib/mangadex_library.dart) file are http requests that are separated into two functions, one gets the response and the other function (which is the one usually called) parses the response by the first function and returns a class with the parsed Json data.
 
 They are separated like this because you may only need the response function sometimes. For example, when checking for rate limits or when using a custom Json model.
 
