@@ -1,14 +1,14 @@
 # Adding the library to the project
 
-You will first of all need to add the library to the project which can be done by navigating to the project folder in a terminal and using the command
+You will first of all need to add the library to your project which can be done by navigating to the project folder in a terminal and using the command
 
 `flutter pub add mangadex_library`
 
-This is automatically add the library to your project's pubspec.yaml file.
+This automatically adds the library to your project's pubspec.yaml file as a dependency.
 
 # Importing the library
 
-After adding the library to your project you will have to import the library to your project with the following code:
+After adding the library to your project, you will have to import the library to your project with the following code:
 
 ```dart
 import 'package:mangadex_library/mangadex_library.dart'
