@@ -21,4 +21,5 @@ The advantage of using a refresh token rather than logging in again and again is
 | **POST** /auth/login | 30 | 60 |
 | **POST** /auth/refresh| 60 | 60 |
 
-For more info upon time limits of different endpoints can be found at the [Rate Limit Table](https://api.mangadex.org/docs.html#section/Rate-limits) of the Mangadex API documentation.
+For more info upon rate limits of different endpoints can be found at the [Rate Limit Table](https://api.mangadex.org/docs.html#section/Rate-limits) of the Mangadex API documentation.
+
